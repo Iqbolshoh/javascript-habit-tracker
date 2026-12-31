@@ -57,7 +57,7 @@ The main goal of this project is to practice and demonstrate:
 
 
 <pre>
-habit-tracker/
+javascript-habit-tracker/
 │
 ├── index.html
 ├── style.css
@@ -83,7 +83,7 @@ Optimized for:
 
 1. Clone this repository
 ```bash
-git clone https://github.com/your-username/habit-tracker.git
+git clone https://github.com/Iqbolshoh/javascript-habit-tracker.git
 ```
 
 ## 🚀 Future Improvements

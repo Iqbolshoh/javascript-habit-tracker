@@ -4,29 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>JavaScript Habit Tracker — Build Daily Habits</title>
+  <meta name="description" content="A simple habit tracker: add habits, mark them done and keep them saved in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
+  <main class="container">
 
     <header>
       <h1>🔥 Habit Tracker</h1>
       <p>Build your discipline, one habit at a time</p>
     </header>
 
-    <div class="card">
+    <section class="card">
 
-      <div class="input-box">
-        <input type="text" id="habitInput" placeholder="Enter new habit...">
-        <button onclick="addHabit()">Add</button>
-      </div>
+      <form class="input-box" id="habitForm" novalidate>
+        <label for="habitInput" class="sr-only">New habit</label>
+        <input type="text" id="habitInput" placeholder="Enter new habit..." maxlength="80" autocomplete="off" aria-describedby="habitHint">
+        <button type="submit">Add</button>
+      </form>
+      <p id="habitHint" class="hint" role="alert"></p>
 
+      <p id="habitStats" class="stats" aria-live="polite"></p>
       <div id="habitList"></div>
 
-    </div>
+    </section>
 
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

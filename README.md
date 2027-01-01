@@ -1,4 +1,4 @@
-# 🔥 Habit Tracker
+# 🔥 JavaScript Habit Tracker
 
 A small, dark-themed **habit tracker** that runs entirely in the browser. ✅ Add the habits you want to build, tick them off when they are done, and find them still there the next time you open the page.
 

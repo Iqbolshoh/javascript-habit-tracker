@@ -27,35 +27,47 @@ Plain **HTML, CSS and JavaScript**. No build step, no dependencies, no account, 
 
 ## ✨ Features
 
-- 📝 **Add habits** with a single text field and an **Add** button.
+- 📝 **Add habits** with the **Add** button or the **Enter** key (up to 80 characters).
 - ✔️ **Mark a habit as done** and **undo** it again with one click.
-- 📊 **Progress bar** on every habit: empty while open, full when done.
-- 🪶 **Done habits fade out** and get struck through, so open ones stand out.
-- 💾 **Saved in `localStorage`**: your list survives a page reload and a browser restart.
+- 🗑 **Delete a habit** with the **✕** button.
+- 📊 **Progress bar** on every habit, plus a live **"2 of 5 done"** counter.
+- 🪶 **Done habits fade out** and their name is struck through, so open ones stand out.
+- ⚠️ **Friendly hint** when you press Add with an empty field, and a message when the list is empty.
+- 🔒 **Safe rendering:** habit names are shown as plain text, never run as HTML.
+- 💾 **Saved in `localStorage`**: your list survives a reload, and broken saved data can't stop the app from starting.
 - 🎨 **Glassmorphism card** on a dark gradient, with Inter font and smooth hover effects.
-- 📱 **Responsive layout** that fits a 390 px phone screen.
+- 📱 **Responsive layout**: long names wrap inside the card, down to a 390 px phone screen.
 
 ## 📸 Screenshots
 
 ### 💻 Desktop
 
-| Empty list | Habits added | Two habits done |
-| :---: | :---: | :---: |
-| ![Empty list](./screenshots/desktop-empty.webp) | ![Habits added](./screenshots/desktop-habits.webp) | ![Two habits done](./screenshots/desktop-done.webp) |
+| Empty list | Habits added |
+| :---: | :---: |
+| ![Empty list](./screenshots/desktop-empty.webp) | ![Habits added](./screenshots/desktop-habits.webp) |
+
+| Two habits done | Empty field hint |
+| :---: | :---: |
+| ![Two habits done](./screenshots/desktop-done.webp) | ![Empty field hint](./screenshots/desktop-empty-submit.webp) |
+
+| A long name, shown as plain text | After deleting a habit |
+| :---: | :---: |
+| ![Long name](./screenshots/desktop-long-name.webp) | ![After deleting a habit](./screenshots/desktop-deleted.webp) |
 
 ### 📱 Mobile (390 px)
 
-| Empty list | Habits added | Two habits done |
-| :---: | :---: | :---: |
-| <img src="./screenshots/mobile-empty.webp" alt="Mobile empty list" width="240"> | <img src="./screenshots/mobile-habits.webp" alt="Mobile habits added" width="240"> | <img src="./screenshots/mobile-done.webp" alt="Mobile habits done" width="240"> |
+| Empty list | Two habits done | Empty field hint | Long name wraps |
+| :---: | :---: | :---: | :---: |
+| <img src="./screenshots/mobile-empty.webp" alt="Mobile empty list" width="200"> | <img src="./screenshots/mobile-done.webp" alt="Mobile habits done" width="200"> | <img src="./screenshots/mobile-empty-submit.webp" alt="Mobile empty field hint" width="200"> | <img src="./screenshots/mobile-long-name.webp" alt="Mobile long name" width="200"> |
 
 ## 🕹 How to Use
 
 1. ✍️ Type a habit into **Enter new habit...**, for example `Read 20 pages`.
-2. ➕ Press **Add**. The habit appears in the list with an empty progress bar.
+2. ➕ Press **Add** or **Enter**. The habit appears in the list with an empty progress bar.
 3. ✅ Press **Done** when you have done it today. The bar fills up and the habit is struck through.
 4. ↩️ Changed your mind? Press **Undo** to open it again.
-5. 🔁 Close the tab and come back later: the list is still there.
+5. 🗑 Don't need a habit any more? Press **✕** to delete it.
+6. 🔁 Close the tab and come back later: the list is still there.
 
 ## 🚀 Getting Started
 
@@ -89,7 +101,7 @@ Everything stays in your browser under the `localStorage` key `habits`, as a JSO
 ]
 ```
 
-Nothing is sent to a server. To start over, clear the site data in your browser.
+Nothing is sent to a server. If the saved value is ever broken, the app starts with an empty list instead of crashing. To start over, delete your habits or clear the site data in your browser.
 
 ## 🗂 Structure
 
@@ -97,7 +109,7 @@ Nothing is sent to a server. To start over, clear the site data in your browser.
 javascript-habit-tracker/
 ├── index.html      # page layout: header, input, habit list
 ├── style.css       # dark glassmorphism theme and responsive rules
-├── script.js       # add / toggle / render logic and localStorage saving
+├── script.js       # add / toggle / delete / render logic and localStorage saving
 ├── screenshots/    # README images (WebP)
 ├── LICENSE
 └── README.md
@@ -116,7 +128,7 @@ Contributions are welcome! 💡 A few ideas:
 
 - 🔥 a streak counter for each habit;
 - 📅 a daily reset, so habits open again every morning;
-- ✏️ editing and deleting habits;
+- ✏️ editing a habit's name;
 - 🌓 a light theme toggle.
 
 1. Fork the repository.
